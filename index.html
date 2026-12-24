@@ -1,0 +1,1090 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f4ee">
+    <title>Bonjour — language course notebook</title>
+    <style>
+        :root {
+            --ink: #202c28;
+            --muted: #78817b;
+            --line: #e7e8df;
+            --paper: #fffefa;
+            --bg: #f6f4ee;
+            --green: #176b52;
+            --mint: #e6f1ea;
+            --coral: #e89954;
+            --blue: #526db2;
+            --serif: Georgia, 'Times New Roman', serif
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: Inter, 'DM Sans', Arial, sans-serif;
+            min-height: 100vh
+        }
+
+        button,
+        input,
+        textarea {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        button:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible {
+            outline: 3px solid #9db6eb;
+            outline-offset: 2px
+        }
+
+        .shell {
+            max-width: 1240px;
+            margin: auto;
+            padding: 28px 34px 48px
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-weight: 800;
+            letter-spacing: -.5px
+        }
+
+        .brand-mark {
+            width: 39px;
+            height: 39px;
+            border-radius: 13px;
+            background: var(--green);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font: 25px var(--serif)
+        }
+
+        .brand small {
+            display: block;
+            margin-top: 2px;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase
+        }
+
+        .course-pill {
+            padding: 8px 12px;
+            border: 1px solid #d9e4da;
+            border-radius: 999px;
+            background: #f0f5ef;
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase
+        }
+
+        .hero {
+            padding: 55px 0 28px;
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 24px
+        }
+
+        .eyebrow {
+            margin: 0 0 10px;
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.6px;
+            text-transform: uppercase
+        }
+
+        .hero h1 {
+            max-width: 700px;
+            margin: 0;
+            font-size: clamp(34px, 5vw, 54px);
+            letter-spacing: -2.3px;
+            line-height: 1.04;
+            font-weight: 650
+        }
+
+        .hero h1 em {
+            font-family: var(--serif);
+            font-weight: 400;
+            color: var(--green)
+        }
+
+        .hero-copy {
+            margin: 13px 0 0;
+            color: #69746d;
+            font-size: 14px;
+            line-height: 1.6;
+            max-width: 540px
+        }
+
+        .primary {
+            border: 0;
+            border-radius: 10px;
+            background: var(--green);
+            color: white;
+            padding: 12px 16px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px #176b5220;
+            white-space: nowrap
+        }
+
+        .primary:hover {
+            background: #115940
+        }
+
+        .secondary {
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            background: white;
+            color: #53615a;
+            padding: 9px 12px;
+            font-size: 12px;
+            font-weight: 700
+        }
+
+        .secondary:hover {
+            border-color: #9bb9a7;
+            color: var(--green)
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 280px minmax(0, 1fr);
+            gap: 20px;
+            align-items: start
+        }
+
+        .sidebar,
+        .main-panel {
+            border: 1px solid var(--line);
+            border-radius: 17px;
+            background: var(--paper);
+            box-shadow: 0 5px 20px #30483c08
+        }
+
+        .sidebar {
+            padding: 18px 14px
+        }
+
+        .side-head {
+            padding: 2px 7px 13px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .side-head h2 {
+            margin: 0;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--muted)
+        }
+
+        .lesson-count {
+            font-size: 10px;
+            color: var(--muted)
+        }
+
+        .lesson-nav {
+            display: grid;
+            gap: 5px
+        }
+
+        .lesson-nav button {
+            width: 100%;
+            border: 0;
+            border-radius: 10px;
+            background: transparent;
+            text-align: left;
+            padding: 11px 10px;
+            display: grid;
+            grid-template-columns: 28px minmax(0, 1fr) auto;
+            gap: 9px;
+            align-items: center;
+            color: var(--ink)
+        }
+
+        .lesson-nav button:hover {
+            background: #f5f6f0
+        }
+
+        .lesson-nav button.active {
+            background: var(--mint);
+            color: #124e3d
+        }
+
+        .lesson-number {
+            width: 27px;
+            height: 27px;
+            border-radius: 9px;
+            background: #f0f0e9;
+            color: #68736b;
+            display: grid;
+            place-items: center;
+            font-size: 11px;
+            font-weight: 800
+        }
+
+        .lesson-nav .active .lesson-number {
+            background: var(--green);
+            color: #fff
+        }
+
+        .lesson-nav-title {
+            font-size: 12px;
+            font-weight: 700;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap
+        }
+
+        .lesson-nav-progress {
+            font-size: 10px;
+            color: #869189
+        }
+
+        .sidebar-foot {
+            margin: 16px 7px 1px;
+            padding-top: 13px;
+            border-top: 1px solid var(--line);
+            font-size: 10px;
+            line-height: 1.5;
+            color: #949c96
+        }
+
+        .main-panel {
+            padding: 26px 28px 30px;
+            min-height: 570px
+        }
+
+        .lesson-heading {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 20px
+        }
+
+        .lesson-kicker {
+            color: var(--green);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+            text-transform: uppercase
+        }
+
+        .lesson-heading h2 {
+            margin: 6px 0 8px;
+            font-size: clamp(24px, 3vw, 34px);
+            letter-spacing: -1px
+        }
+
+        .lesson-description {
+            margin: 0;
+            color: #68736c;
+            font-size: 13px;
+            line-height: 1.6;
+            max-width: 650px
+        }
+
+        .lesson-actions {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0
+        }
+
+        .progress-area {
+            margin: 21px 0 24px;
+            padding: 13px 15px;
+            border: 1px solid #e7ece3;
+            border-radius: 11px;
+            background: #fbfcf8;
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .progress-track {
+            height: 7px;
+            flex: 1;
+            border-radius: 99px;
+            background: #e9ede5;
+            overflow: hidden
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0;
+            background: var(--green);
+            border-radius: inherit;
+            transition: width .2s
+        }
+
+        .progress-label {
+            font-size: 11px;
+            color: #68736c;
+            white-space: nowrap
+        }
+
+        .sublesson-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 11px
+        }
+
+        .sublesson {
+            min-width: 0;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #fff;
+            padding: 14px 14px 13px;
+            transition: border-color .15s, transform .15s
+        }
+
+        .sublesson:hover {
+            border-color: #c6d8c8;
+            transform: translateY(-1px)
+        }
+
+        .sub-head {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px
+        }
+
+        .sub-num {
+            width: 25px;
+            height: 25px;
+            flex: 0 0 auto;
+            border-radius: 8px;
+            background: #f4eee4;
+            color: #9b6937;
+            display: grid;
+            place-items: center;
+            font-size: 10px;
+            font-weight: 800
+        }
+
+        .sublesson h3 {
+            margin: 2px 0 0;
+            font-size: 13px;
+            line-height: 1.35
+        }
+
+        .sublesson p {
+            margin: 10px 0 11px;
+            color: #5e6962;
+            font-size: 12px;
+            line-height: 1.55;
+            white-space: pre-wrap
+        }
+
+        .practice {
+            padding: 9px 10px;
+            border-radius: 8px;
+            background: #f7f7f1;
+            color: #526058;
+            font-size: 11px;
+            line-height: 1.45
+        }
+
+        .practice strong {
+            color: var(--green)
+        }
+
+        .complete-btn {
+            margin-top: 12px;
+            border: 0;
+            background: none;
+            padding: 2px 0;
+            color: #7b867f;
+            font-size: 10px;
+            font-weight: 700
+        }
+
+        .complete-btn:hover {
+            color: var(--green)
+        }
+
+        .sublesson.done {
+            background: #fbfdf9;
+            border-color: #d5e4d6
+        }
+
+        .sublesson.done .sub-num {
+            background: #dcecdf;
+            color: var(--green)
+        }
+
+        .sublesson.done .complete-btn {
+            color: var(--green)
+        }
+
+        .empty-state {
+            padding: 44px 20px;
+            text-align: center;
+            color: var(--muted)
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            background: #14251f88;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px
+        }
+
+        .modal-backdrop.open {
+            display: flex
+        }
+
+        .modal {
+            width: min(760px, 100%);
+            max-height: min(90vh, 900px);
+            overflow: auto;
+            background: var(--paper);
+            border-radius: 17px;
+            box-shadow: 0 20px 70px #101b1740;
+            padding: 24px
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 18px
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 22px;
+            letter-spacing: -.5px
+        }
+
+        .modal-header p {
+            margin: 5px 0 0;
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        .icon-close {
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            background: #fff;
+            color: #68736c;
+            font-size: 18px
+        }
+
+        .field {
+            display: grid;
+            gap: 6px;
+            margin: 0 0 13px
+        }
+
+        .field label {
+            color: #66716b;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .7px;
+            text-transform: uppercase
+        }
+
+        .field input,
+        .field textarea {
+            width: 100%;
+            border: 1px solid #dfe3da;
+            border-radius: 9px;
+            background: white;
+            color: var(--ink);
+            padding: 10px 11px;
+            font-size: 13px
+        }
+
+        .field textarea {
+            min-height: 68px;
+            resize: vertical;
+            line-height: 1.5
+        }
+
+        .editor-sublessons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 18px
+        }
+
+        .editor-sub {
+            padding: 12px;
+            border: 1px solid var(--line);
+            border-radius: 11px;
+            background: #fcfcf8
+        }
+
+        .editor-sub .field:last-child {
+            margin-bottom: 0
+        }
+
+        .editor-sub textarea {
+            min-height: 78px
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            align-items: center;
+            margin-top: 18px;
+            padding-top: 15px;
+            border-top: 1px solid var(--line)
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 8px
+        }
+
+        .danger {
+            border: 1px solid #efd5d0;
+            border-radius: 9px;
+            background: #fff8f6;
+            color: #a54e3c;
+            padding: 9px 12px;
+            font-size: 12px;
+            font-weight: 700
+        }
+
+        .danger:hover {
+            background: #fff0ec
+        }
+
+        .toast {
+            position: fixed;
+            z-index: 20;
+            left: 50%;
+            bottom: 22px;
+            transform: translate(-50%, 15px);
+            opacity: 0;
+            pointer-events: none;
+            background: #20352c;
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 9px;
+            font-size: 12px;
+            transition: .2s
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0)
+        }
+
+        .complete-btn {
+            font-size: 0;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: var(--green);
+            color: white
+        }
+
+        .complete-btn:after {
+            content: 'Start';
+            font-size: 11px
+        }
+
+        .sublesson.done .complete-btn {
+            background: #e6f1ea;
+            color: var(--green)
+        }
+
+        .sublesson.done .complete-btn:after {
+            content: 'Start again'
+        }
+
+        .game-button {
+            border: 0;
+            border-radius: 8px;
+            background: var(--green);
+            color: #fff;
+            padding: 8px 10px;
+            font-size: 11px;
+            font-weight: 800
+        }
+
+        .game-button:hover {
+            background: #115940
+        }
+
+        .game-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 12;
+            background: #14251f99;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px
+        }
+
+        .game-backdrop.open {
+            display: flex
+        }
+
+        .game-panel {
+            width: min(540px, 100%);
+            max-height: 90vh;
+            overflow: auto;
+            background: var(--paper);
+            border-radius: 17px;
+            padding: 24px;
+            box-shadow: 0 20px 70px #101b1740
+        }
+
+        .game-panel h2 {
+            margin: 0 0 5px;
+            font-size: 22px
+        }
+
+        .game-panel>p {
+            color: #68736c;
+            font-size: 13px;
+            line-height: 1.6
+        }
+
+        .translation-box {
+            padding: 14px;
+            border-radius: 11px;
+            background: #f3f6ef;
+            line-height: 1.7;
+            font-size: 13px;
+            margin: 16px 0
+        }
+
+        .translation-box strong {
+            color: var(--green)
+        }
+
+        .game-prompt {
+            font: 21px var(--serif);
+            line-height: 1.5;
+            margin: 20px 0 14px
+        }
+
+        .game-choices {
+            display: grid;
+            gap: 9px
+        }
+
+        .game-choice {
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #fff;
+            text-align: left;
+            padding: 12px;
+            font-size: 14px;
+            color: var(--ink)
+        }
+
+        .game-choice:hover {
+            border-color: #9bb9a7;
+            background: #f7faf6
+        }
+
+        .game-choice.correct {
+            border-color: #77af8d;
+            background: #eef8ef
+        }
+
+        .game-choice.wrong {
+            border-color: #df9a83;
+            background: #fff3ef
+        }
+
+        .game-feedback {
+            min-height: 24px;
+            margin: 12px 0;
+            color: var(--green);
+            font-size: 13px;
+            font-weight: 700
+        }
+
+        .game-next {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 12px
+        }
+
+        @media(max-width:850px) {
+            .shell {
+                padding: 22px 18px 36px
+            }
+
+            .hero {
+                padding: 42px 0 22px;
+                align-items: flex-start;
+                flex-direction: column
+            }
+
+            .layout {
+                grid-template-columns: 1fr
+            }
+
+            .sidebar {
+                padding: 12px
+            }
+
+            .lesson-nav {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+
+            .lesson-nav button {
+                padding: 8px
+            }
+
+            .sidebar-foot {
+                display: none
+            }
+
+            .main-panel {
+                padding: 22px 18px
+            }
+
+            .lesson-heading {
+                flex-direction: column
+            }
+
+            .lesson-actions {
+                align-self: flex-end;
+                margin-top: -4px
+            }
+        }
+
+        @media(max-width:560px) {
+
+            .sublesson-list,
+            .editor-sublessons {
+                grid-template-columns: 1fr
+            }
+
+            .shell {
+                padding-inline: 13px
+            }
+
+            .main-panel {
+                padding: 18px 13px
+            }
+
+            .lesson-nav {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .lesson-nav-title {
+                font-size: 11px
+            }
+
+            .lesson-heading h2 {
+                font-size: 27px
+            }
+
+            .lesson-actions {
+                align-self: flex-start;
+                margin: 0
+            }
+
+            .progress-area {
+                padding: 11px
+            }
+
+            .modal {
+                padding: 18px
+            }
+
+            .course-pill {
+                font-size: 9px
+            }
+
+            .hero h1 {
+                letter-spacing: -1.5px
+            }
+        }
+    </style>
+    <style>
+        .game-question-editor,
+        .hindi-entry-editor {
+            margin-top: 15px;
+            padding: 12px;
+            border: 1px solid #dce5d9;
+            border-radius: 10px;
+            background: #f8faf6
+        }
+
+        .game-question {
+            margin: 10px 0;
+            padding: 12px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            background: #fff
+        }
+
+        .game-question textarea {
+            min-height: 52px
+        }
+
+        .game-question .sub-head {
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px
+        }
+
+        .translation-row {
+            margin: 8px 0 0;
+            color: #53615a
+        }
+
+        .game-backdrop .remove-game-question {
+            display: none
+        }
+
+        .course-pill select {
+            margin-left: 5px;
+            border: 0;
+            background: transparent;
+            color: var(--green);
+            font-weight: 800;
+            font-size: 11px;
+            text-transform: uppercase;
+            cursor: pointer
+        }
+
+        .hindi-entry {
+            font-family: 'Noto Sans Devanagari', 'Nirmala UI', sans-serif
+        }
+    </style>
+</head>
+
+<body>
+    <main class="shell">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-mark">é</div>
+                <div>bonjour.<small>your language notebook</small></div>
+            </div>
+            <label class="course-pill" for="courseSelect">Course <select id="courseSelect"
+                    aria-label="Choose a language course">
+                    <option value="fr">French</option>
+                    <option value="hi">Hindi</option>
+                    <option value="ta">Tamil</option>
+                </select></label>
+        </header>
+
+        <section class="hero">
+            <div>
+                <p class="eyebrow">Build your own language courses</p>
+                <h1>A little language,<br><em>a day at a time.</em></h1>
+                <p class="hero-copy">Add lessons and mini-games in French, Hindi, or Tamil, then practise at your own
+                    pace.</p>
+            </div>
+            <button class="primary" id="addLesson">＋ Add a lesson</button>
+        </section>
+
+        <div class="layout">
+            <aside class="sidebar" aria-label="French lessons">
+                <div class="side-head">
+                    <h2 id="courseHeading">French course</h2><span class="lesson-count" id="lessonCount"></span>
+                </div>
+                <nav class="lesson-nav" id="lessonNav"></nav>
+                <div class="sidebar-foot">Your lessons and progress are saved in this browser.</div>
+            </aside>
+            <section class="main-panel" id="lessonView" aria-live="polite"></section>
+        </div>
+    </main>
+
+    <div class="modal-backdrop" id="editorBackdrop" role="presentation">
+        <section class="modal" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+            <div class="modal-header">
+                <div>
+                    <h2 id="editorTitle">Edit lesson</h2>
+                    <p>Set the lesson goal and manage its sub-lessons.</p>
+                </div><button class="icon-close" id="closeEditor" aria-label="Close editor">×</button>
+            </div>
+            <form id="lessonForm">
+                <div class="field"><label for="lessonTitle">Lesson title</label><input id="lessonTitle" maxlength="80"
+                        required></div>
+                <div class="field"><label for="lessonDescription">Lesson goal</label><textarea id="lessonDescription"
+                        maxlength="280"></textarea></div>
+                <div class="editor-sublessons" id="editorSublessons"></div>
+                <div class="modal-footer"><button class="danger" id="deleteLesson" type="button">Delete lesson</button>
+                    <div class="modal-buttons"><button class="secondary" id="cancelEditor"
+                            type="button">Cancel</button><button class="primary" type="submit">Save lesson</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+    </div>
+    <div class="toast" id="toast" role="status">Saved</div>
+    <div class="game-backdrop" id="gameBackdrop" role="presentation">
+        <section class="game-panel" role="dialog" aria-modal="true" aria-labelledby="gameTitle">
+            <div class="modal-header">
+                <div>
+                    <h2 id="gameTitle"></h2>
+                    <p id="gameStep"></p>
+                </div><button class="icon-close" id="closeGame" aria-label="Close game">×</button>
+            </div>
+            <div id="gameBody"></div>
+        </section>
+    </div>
+
+    <script>
+        const starterLessons = [
+            {
+                title: 'Bonjour and introductions', description: 'Greet people, introduce yourself, and choose polite or familiar French.', subs: [
+                    ['Say bonjour', 'Use bonjour during the day and bonsoir in the evening. Add salut for an informal hello.', 'Say hello to a neighbour in the morning.'],
+                    ['Introduce yourself', 'Je m’appelle… means “My name is…”. Enchanté(e) means “Nice to meet you.”', 'Complete: Bonjour, je m’appelle ___.'],
+                    ['Ask someone’s name', 'Comment vous appelez-vous? is a polite way to ask a name. Comment tu t’appelles? is familiar.', 'Ask a new classmate their name politely.'],
+                    ['Choose tu or vous', 'Use vous with strangers, in formal situations, or for more than one person. Use tu with friends and family.', 'Which would you use with a shop assistant: tu or vous?'],
+                    ['Say where you are from', 'Je viens de… means “I come from…”. J’habite à… means “I live in…”.', 'Say where you live using J’habite à…'],
+                    ['Use polite words', 'S’il vous plaît means “please”; merci means “thank you”; excusez-moi gets someone’s attention.', 'Ask for help politely with one phrase.'],
+                    ['Pronounce French names', 'French final consonants are often quiet. Listen for the vowel sounds and the shape of each syllable.', 'Say your name slowly, then add enchanté(e).'],
+                    ['First conversation', 'Combine a greeting, your name, a question, and a polite goodbye such as au revoir.', 'Create a four-line introduction in French.']
+                ]
+            },
+            {
+                title: 'Numbers, days, and time', description: 'Talk about numbers, the calendar, and simple plans.', subs: [
+                    ['Count from zéro to dix', '0 zéro · 1 un · 2 deux · 3 trois · 4 quatre · 5 cinq · 6 six · 7 sept · 8 huit · 9 neuf · 10 dix.', 'Count from one to five without looking.'],
+                    ['Say your age', 'Use j’ai plus a number plus ans: J’ai vingt ans means “I am twenty.”', 'Say your age with J’ai… ans.'],
+                    ['Name the weekdays', 'lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche. French days are not capitalized.', 'What day comes after jeudi?'],
+                    ['Use aujourd’hui and demain', 'Aujourd’hui means “today”; demain means “tomorrow”; hier means “yesterday.”', 'Say “Tomorrow is Friday” using Demain.'],
+                    ['Ask the time', 'Quelle heure est-il? asks “What time is it?” Il est… heures gives the time.', 'How would you ask the time politely?'],
+                    ['Make a simple plan', 'On se voit… means “Shall we meet…”. Add a day or time after the phrase.', 'Suggest meeting on Saturday.'],
+                    ['Understand basic prices', 'Combien ça coûte? means “How much does it cost?”. Use euros for prices in France.', 'Ask how much a book costs.'],
+                    ['Quick number review', 'Mix numbers, ages, days, and times in short answers. Say each number clearly.', 'Give a day, a time, and a price in French.']
+                ]
+            },
+            {
+                title: 'At a café', description: 'Order a drink or snack and handle a friendly café exchange.', subs: [
+                    ['Name café items', 'un café, un thé, un jus, un croissant, une baguette. Learn each noun with its article.', 'Choose one drink and one snack.'],
+                    ['Use un, une, and des', 'Un is masculine, une is feminine, and des is plural. Learn the article with each new noun.', 'Which article goes with baguette: un or une?'],
+                    ['Order with je voudrais', 'Je voudrais… means “I would like…”. It is a polite way to order.', 'Order a tea with Je voudrais…'],
+                    ['Ask for the menu', 'La carte, s’il vous plaît means “The menu, please.” L’addition, s’il vous plaît asks for the bill.', 'Ask for the bill politely.'],
+                    ['Say what you like', 'J’aime le café means “I like coffee.” Je n’aime pas… means “I don’t like…”.', 'Say one food you like and one you do not.'],
+                    ['Choose a size or quantity', 'Un grand café is a large coffee. Add deux or trois when ordering more than one.', 'Order two croissants.'],
+                    ['Pay and say thanks', 'C’est tout, merci means “That’s all, thank you.” Vous pouvez garder la monnaie means “Keep the change.”', 'Finish your order and thank the server.'],
+                    ['Café role-play', 'Order, answer a follow-up question, and close with merci and au revoir.', 'Write a short customer and server dialogue.']
+                ]
+            },
+            {
+                title: 'Getting around town', description: 'Ask for places, understand directions, and use common transport words.', subs: [
+                    ['Name places in town', 'la gare (station), la pharmacie (pharmacy), le musée (museum), la boulangerie (bakery).', 'Name one place you want to find.'],
+                    ['Ask where something is', 'Où est…? means “Where is…?”. Où sont…? asks about plural things.', 'Ask where the train station is.'],
+                    ['Understand left and right', 'à gauche means “to the left”; à droite means “to the right”; tout droit means “straight ahead.”', 'Give a direction using tout droit.'],
+                    ['Use près de and loin de', 'près de means “near”; loin de means “far from”. Use them to describe a place.', 'Say the bakery is near the station.'],
+                    ['Talk about transport', 'le bus, le métro, le train, à pied (on foot). Use en with many forms of transport.', 'Say you go by metro.'],
+                    ['Use aller', 'Je vais means “I go / I am going”; nous allons means “we go / we are going”.', 'Say you are going to the museum.'],
+                    ['Ask for help', 'Pouvez-vous m’aider? means “Can you help me?”. Je cherche… means “I’m looking for…”.', 'Ask for help finding a pharmacy.'],
+                    ['Direction challenge', 'Combine a destination, a direction, and a transport choice.', 'Explain how to get from the station to a café.']
+                ]
+            },
+            {
+                title: 'Build your own sentences', description: 'Use common verbs, simple descriptions, and short connectors to express more.', subs: [
+                    ['Meet être', 'je suis, tu es, il/elle est, nous sommes, vous êtes, ils/elles sont. Être means “to be”.', 'Say: I am ready — Je suis prêt(e).'],
+                    ['Meet avoir', 'j’ai, tu as, il/elle a, nous avons, vous avez, ils/elles ont. Avoir means “to have”.', 'Say that you have a book.'],
+                    ['Present-tense -er verbs', 'For many -er verbs, remove -er and add endings: je -e, tu -es, il/elle -e, nous -ons, vous -ez, ils/elles -ent.', 'Conjugate parler with je and nous.'],
+                    ['Make a sentence negative', 'Put ne before the verb and pas after it: Je ne parle pas français. In casual speech, ne is often dropped.', 'Say “I don’t understand.”'],
+                    ['Describe with adjectives', 'Adjectives often agree with the person or thing they describe. A feminine form commonly adds -e.', 'Describe yourself with one adjective.'],
+                    ['Use mon, ma, and mes', 'These mean “my”: mon for many masculine nouns, ma for feminine nouns, mes for plural nouns.', 'Say “my friend” and “my books.”'],
+                    ['Join ideas', 'et means “and”; mais means “but”; parce que means “because”. Use one to connect two thoughts.', 'Say you like tea because it is good.'],
+                    ['Final speaking challenge', 'Introduce yourself, describe a day, order a snack, and ask for directions using this course’s phrases.', 'Write or say a short paragraph using five new phrases.']
+                ]
+            }
+        ];
+
+        const STORAGE_KEY = 'bonjourFrenchCourse.v1', COURSES_KEY = 'bonjourLanguageCourses.v1';
+        try { if (!localStorage.getItem('bonjourLessonsCleared.v1')) { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(COURSES_KEY); localStorage.setItem('bonjourLessonsCleared.v1', 'done') } } catch { }
+        starterLessons.length = 0;
+        const makeLesson = (data, index) => ({ id: `lesson-${Date.now()}-${index}-${Math.random().toString(36).slice(2, 7)}`, title: data.title, description: data.description, subs: data.subs.map(([title, content, practice], i) => ({ id: `sub-${index}-${i}`, title, content, practice, done: false })) });
+        let courseData = { fr: [], hi: [], ta: [] };
+        try { const savedCourses = JSON.parse(localStorage.getItem(COURSES_KEY)); if (savedCourses && typeof savedCourses === 'object') { courseData.fr = Array.isArray(savedCourses.fr) ? savedCourses.fr : []; courseData.hi = Array.isArray(savedCourses.hi) ? savedCourses.hi : []; courseData.ta = Array.isArray(savedCourses.ta) ? savedCourses.ta : [] } else { const oldFrench = JSON.parse(localStorage.getItem(STORAGE_KEY)); if (Array.isArray(oldFrench)) courseData.fr = oldFrench } } catch { }
+        try { if (!localStorage.getItem('bonjourFirstGreetingSeed.v1')) { let lesson = courseData.fr[0]; if (!lesson) { lesson = makeLesson({ title: 'French greetings', description: 'Choose friendly and polite greetings for everyday conversations.', subs: [['Bonjour and salut', '', '']] }, 0); courseData.fr.push(lesson) } if (!lesson.subs.length) lesson.subs.push({ id: `sub-${Date.now()}-0`, title: 'Bonjour and salut', content: '', practice: '', done: false }); const sub = lesson.subs[0]; sub.title = 'Bonjour and salut'; sub.content = 'Bonjour | bohn-zhoor | Hello / Good morning\nSalut | sah-lü | Hi / Bye (informal)\n\nBonjour: Use when greeting someone politely.\nSalut: Use with friends and people you know well.'; sub.practice = 'Practise choosing between a friendly greeting and a polite greeting.'; sub.gameQuestions = [{ type: 'choice', prompt: 'You meet a friend. What do you say?', answer: 'A. Salut', options: ['A. Salut', 'B. Monsieur', 'C. Madame'] }, { type: 'choice', prompt: 'You greet a teacher politely in the morning.', answer: 'B. Bonjour', options: ['A. Salut', 'B. Bonjour', 'C. Mademoiselle'] }]; localStorage.setItem(COURSES_KEY, JSON.stringify(courseData)); localStorage.setItem('bonjourFirstGreetingSeed.v1', 'done') } } catch { }
+        try { if (!localStorage.getItem('bonjourSecondGoodbyeSeed.v2')) { const lesson = courseData.fr[0]; if (lesson) { if (!lesson.subs[1]) lesson.subs[1] = { id: `sub-${Date.now()}-1`, title: 'Au revoir, ciao, and à bientôt', content: '', practice: '', done: false }; const sub = lesson.subs[1]; sub.title = 'Au revoir, ciao, and à bientôt'; sub.content = 'Au revoir | oh ruh-vwahr | Goodbye\nCiao | chow | Bye (informal)\nÀ bientôt (A bientot) | ah byen-toh | See you soon\n\nAu revoir: A polite and common way to say goodbye.\nCiao: An informal way to say goodbye, borrowed from Italian.\nÀ bientôt: Use this when you expect to see someone again soon.'; sub.practice = 'Read these expressions aloud:\nAu revoir, Monsieur !\nAu revoir, Madame !\nCiao, Marie !\nÀ bientôt (A bientot), Mademoiselle !'; sub.gameQuestions = [{ type: 'choice', prompt: 'What does Au revoir mean?', answer: 'Goodbye', options: ['Hello', 'Goodbye', 'Thank you'] }, { type: 'choice', prompt: 'Which word means an informal Bye?', answer: 'Ciao', options: ['Ciao', 'Monsieur', 'Madame'] }, { type: 'choice', prompt: 'What does À bientôt mean?', answer: 'See you soon', options: ['Good morning', 'See you soon', 'Nice to meet you'] }, { type: 'choice', prompt: 'You are leaving a formal meeting: ______', answer: 'Au revoir', options: ['Au revoir', 'Ciao', 'Salut'] }, { type: 'choice', prompt: 'You say goodbye to a friend: ______', answer: 'Ciao', options: ['Au revoir', 'Ciao', 'Bonjour'] }]; localStorage.setItem(COURSES_KEY, JSON.stringify(courseData)) } localStorage.setItem('bonjourSecondGoodbyeSeed.v2', 'done') } } catch { }
+        let currentCourse = 'fr', lessons = courseData.fr, selectedId = lessons[0]?.id || null, selectedByCourse = { fr: selectedId, hi: courseData.hi[0]?.id || null, ta: courseData.ta[0]?.id || null }, editingId = null, toastTimer;
+        const nav = document.querySelector('#lessonNav'), view = document.querySelector('#lessonView'), count = document.querySelector('#lessonCount'), backdrop = document.querySelector('#editorBackdrop'), subEditor = document.querySelector('#editorSublessons'), courseSelect = document.querySelector('#courseSelect');
+        const save = () => { try { courseData[currentCourse] = lessons; localStorage.setItem(COURSES_KEY, JSON.stringify(courseData)); showToast('Saved') } catch { showToast('Could not save in this browser') } };
+        function showToast(message) { const toast = document.querySelector('#toast'); toast.textContent = message; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 1400) }
+        function render() { if (!lessons.some(l => l.id === selectedId)) selectedId = lessons[0]?.id || null; courseSelect.value = currentCourse; const courseName = { fr: 'French', hi: 'Hindi', ta: 'Tamil' }[currentCourse]; document.querySelector('#courseHeading').textContent = `${courseName} course`; document.querySelector('.course-pill').setAttribute('aria-label', `${courseName} course selected`); count.textContent = `${lessons.length} ${lessons.length === 1 ? 'lesson' : 'lessons'}`; nav.replaceChildren(); lessons.forEach((lesson, index) => { const button = document.createElement('button'); button.type = 'button'; button.className = lesson.id === selectedId ? 'active' : ''; const number = document.createElement('span'); number.className = 'lesson-number'; number.textContent = String(index + 1).padStart(2, '0'); const title = document.createElement('span'); title.className = 'lesson-nav-title'; title.textContent = lesson.title || 'Untitled lesson'; const progress = document.createElement('span'); progress.className = 'lesson-nav-progress'; progress.textContent = `${lesson.subs.filter(s => s.done).length}/${lesson.subs.length}`; button.append(number, title, progress); button.addEventListener('click', () => { selectedId = lesson.id; render() }); nav.append(button) }); renderLesson() }
+        function renderLesson() {
+            const lesson = lessons.find(l => l.id === selectedId); view.replaceChildren(); if (!lesson) { view.innerHTML = '<div class="empty-state">Add a lesson to get started.</div>'; return } const index = lessons.indexOf(lesson), completed = lesson.subs.filter(s => s.done).length, total = lesson.subs.length;
+            const heading = document.createElement('div'); heading.className = 'lesson-heading'; const text = document.createElement('div'); text.innerHTML = ''; const kicker = document.createElement('div'); kicker.className = 'lesson-kicker'; kicker.textContent = `Lesson ${String(index + 1).padStart(2, '0')} · ${{ hi: 'Hindi', ta: 'Tamil' }[currentCourse] || 'French'} A1`; const h2 = document.createElement('h2'); h2.textContent = lesson.title || 'Untitled lesson'; const description = document.createElement('p'); description.className = 'lesson-description'; description.textContent = lesson.description || 'Add a goal for this lesson.'; text.append(kicker, h2, description); const actions = document.createElement('div'); actions.className = 'lesson-actions'; const edit = document.createElement('button'); edit.type = 'button'; edit.className = 'secondary'; edit.textContent = 'Edit lesson'; edit.addEventListener('click', () => openEditor(lesson.id)); actions.append(edit); heading.append(text, actions); view.append(heading);
+            const progress = document.createElement('div'); progress.className = 'progress-area'; const track = document.createElement('div'); track.className = 'progress-track'; const fill = document.createElement('div'); fill.className = 'progress-fill'; fill.style.width = `${total ? completed / total * 100 : 0}%`; track.append(fill); const label = document.createElement('span'); label.className = 'progress-label'; label.textContent = `${completed} of ${total} sub-lessons complete`; progress.append(track, label); view.append(progress);
+            const list = document.createElement('div'); list.className = 'sublesson-list'; lesson.subs.forEach((sub, i) => { const card = document.createElement('article'); card.className = `sublesson${sub.done ? ' done' : ''}`; const head = document.createElement('div'); head.className = 'sub-head'; const number = document.createElement('span'); number.className = 'sub-num'; number.textContent = String(i + 1).padStart(2, '0'); const title = document.createElement('h3'); title.textContent = sub.title || `Sub-lesson ${i + 1}`; head.append(number, title); const content = document.createElement('p'); content.textContent = sub.content || 'Add notes or a short explanation in Edit lesson.'; const practice = document.createElement('div'); practice.className = 'practice'; const strong = document.createElement('strong'); strong.textContent = 'Try it · '; practice.append(strong, document.createTextNode(sub.practice || 'Add a short practice prompt in Edit lesson.')); const done = document.createElement('button'); done.type = 'button'; done.className = 'complete-btn'; done.textContent = sub.done ? '✓ Completed · Mark incomplete' : '○ Mark complete'; done.addEventListener('click', () => { sub.done = !sub.done; save(); render() }); card.append(head, content, practice, done); list.append(card) }); view.append(list)
+        }
+        function openEditor(id) { const lesson = lessons.find(l => l.id === id); if (!lesson) return; editingId = id; document.querySelector('#editorTitle').textContent = lesson.title ? 'Edit lesson' : 'New lesson'; document.querySelector('#lessonTitle').value = lesson.title; document.querySelector('#lessonDescription').value = lesson.description; subEditor.replaceChildren(); lesson.subs.forEach((sub, index) => { const group = document.createElement('section'); group.className = 'editor-sub'; const heading = document.createElement('div'); heading.className = 'lesson-kicker'; heading.textContent = `Sub-lesson ${index + 1} of 8`; const titleField = document.createElement('div'); titleField.className = 'field'; const titleLabel = document.createElement('label'); titleLabel.textContent = 'Title'; const title = document.createElement('input'); title.maxLength = 100; title.value = sub.title; title.dataset.field = 'title'; titleLabel.htmlFor = `subTitle${index}`; title.id = `subTitle${index}`; titleField.append(titleLabel, title); const contentField = document.createElement('div'); contentField.className = 'field'; const contentLabel = document.createElement('label'); contentLabel.textContent = 'Lesson notes'; const content = document.createElement('textarea'); content.maxLength = 700; content.value = sub.content; content.dataset.field = 'content'; contentLabel.htmlFor = `subContent${index}`; content.id = `subContent${index}`; contentField.append(contentLabel, content); const practiceField = document.createElement('div'); practiceField.className = 'field'; const practiceLabel = document.createElement('label'); practiceLabel.textContent = 'Practice prompt'; const practice = document.createElement('textarea'); practice.maxLength = 280; practice.value = sub.practice; practice.dataset.field = 'practice'; practiceLabel.htmlFor = `subPractice${index}`; practice.id = `subPractice${index}`; practiceField.append(practiceLabel, practice); group.append(heading, titleField, contentField, practiceField); subEditor.append(group) }); document.querySelector('#deleteLesson').hidden = lessons.length === 1; backdrop.classList.add('open'); document.querySelector('#lessonTitle').focus() }
+        function closeEditor() { const draft = lessons.find(lesson => lesson.id === editingId && lesson._draft); if (draft) { lessons = lessons.filter(lesson => lesson !== draft); selectedId = lessons[0]?.id || null; save(); render() } backdrop.classList.remove('open'); editingId = null }
+        function readGameQuestions(group) { const section = group.querySelector('.game-question-editor'); if (!section) return []; return [...section.querySelectorAll('.game-question')].map(card => { const get = name => card.querySelector(`[data-game-field="${name}"]`).value.trim(), fa = get('fa'); if (card.dataset.questionType === 'choice') { const options = get('options').split(',').map(x => x.trim()).filter(Boolean).slice(0, 8); return { type: 'choice', prompt: get('prompt'), answer: get('answer'), options } } const ea = get('ea'), fo = get('fo').split(',').map(x => x.trim()).filter(Boolean).slice(0, 5), eo = get('eo').split(',').map(x => x.trim()).filter(Boolean).slice(0, 5); return { fr: get('fr'), roman: card.querySelector('[data-game-field="roman"]')?.value.trim() || '', en: get('en'), fa, fo: [...fo, fa], ea, eo: [...eo, ea], direction: get('direction') } }) }
+        document.querySelector('#lessonForm').addEventListener('submit', event => { event.preventDefault(); const lesson = lessons.find(l => l.id === editingId); if (!lesson) return; const goal = document.querySelector('#lessonDescription').value.trim(), oldSubs = lesson.subs; lesson.title = document.querySelector('#lessonTitle').value.trim(); lesson.description = goal || 'Build confidence with the language and skills in this lesson.'; lesson._draft = false; lesson.subs = [...subEditor.querySelectorAll('.editor-sub')].map((group, index) => { const sub = oldSubs[index] || { id: `sub-${Date.now()}-${index}`, done: false }; for (const field of group.querySelectorAll('[data-field]')) sub[field.dataset.field] = field.value.trim(); sub.gameQuestions = readGameQuestions(group); return sub }); save(); closeEditor(); render() });
+        document.querySelector('#addLesson').addEventListener('click', () => { const n = lessons.length + 1; const lesson = makeLesson({ title: `Lesson ${String(n).padStart(2, '0')}`, description: 'Build confidence with the language and skills in this lesson.', subs: [['Sub-lesson 1', '', '']] }, n); lesson._draft = true; lessons.push(lesson); selectedId = lesson.id; render(); openEditor(lesson.id) });
+        document.querySelector('#deleteLesson').addEventListener('click', () => { if (!editingId || lessons.length <= 1) return; if (!confirm('Delete this lesson and its sub-lessons?')) return; const removed = lessons.findIndex(l => l.id === editingId); lessons = lessons.filter(l => l.id !== editingId); selectedId = lessons[Math.max(0, removed - 1)]?.id || null; save(); closeEditor(); render() });
+        document.querySelector('#closeEditor').addEventListener('click', closeEditor); document.querySelector('#cancelEditor').addEventListener('click', closeEditor); backdrop.addEventListener('click', event => { if (event.target === backdrop) closeEditor() }); document.addEventListener('keydown', event => { if (event.key === 'Escape' && backdrop.classList.contains('open')) closeEditor() });
+        let activeGame = null;
+        function blankGameQuestion() { return { fr: '', roman: '', en: '', fa: '', fo: [], ea: '', eo: [], direction: currentCourse === 'fr' ? 'en-fr' : `en-${currentCourse}` } }
+        function startGame(lesson, sub, index) { activeGame = { lesson, sub, index, round: 0, score: 0, locked: false, items: Array.isArray(sub.gameQuestions) ? sub.gameQuestions : [] }; document.querySelector('#gameTitle').textContent = sub.title || `Sub-lesson ${index + 1}`; renderGameIntro(); document.querySelector('#gameBackdrop').classList.add('open') }
+        function renderGameIntro() { const body = document.querySelector('#gameBody'); body.replaceChildren(); document.querySelector('#gameStep').textContent = 'Before you play · Key translations'; const box = document.createElement('div'); box.className = 'translation-box'; box.innerHTML = `<strong>Lesson notes</strong><br>${String(activeGame.sub.content || 'Review the lesson notes before you begin.').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])).replace(/\n/g, '<br>')}<br><br><strong>Practice idea</strong><br>${String(activeGame.sub.practice || 'Complete the sentence by choosing the missing word.').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))}`; const start = document.createElement('button'); start.className = 'primary'; start.textContent = 'Start game'; start.addEventListener('click', renderGameRound); body.append(box, start) }
+        function renderGameRound() { const game = activeGame, body = document.querySelector('#gameBody'); if (game.round >= game.items.length) { document.querySelector('#gameStep').textContent = 'Finished'; body.innerHTML = `<div class="translation-box"><strong>Great work!</strong><br>You got ${game.score} out of ${game.items.length} correct.</div>`; const done = document.createElement('button'); done.className = 'primary'; done.textContent = 'Finish and complete'; done.addEventListener('click', () => { game.sub.done = true; save(); closeGame(); render() }); body.append(done); return } const item = game.items[game.round], nativeName = { hi: 'Hindi', ta: 'Tamil' }[currentCourse], forward = currentCourse === 'fr' ? item.direction !== 'fr-en' : item.direction !== `${currentCourse}-en`, answer = item.type === 'choice' ? (item.answer ?? item.fa ?? item.ea) : (forward ? item.fa : item.ea), options = item.type === 'choice' ? (item.options ?? item.fo ?? item.eo) : (forward ? item.fo : item.eo), sourceName = currentCourse === 'fr' ? (forward ? 'English to French' : 'French to English') : (forward ? `English to ${nativeName}` : `${nativeName} to English`); document.querySelector('#gameStep').textContent = `Question ${game.round + 1} of ${game.items.length} · Translate ${sourceName}`; body.replaceChildren(); const prompt = document.createElement('div'); prompt.className = 'game-prompt'; prompt.textContent = currentCourse === 'fr' ? (forward ? `English: ${item.en}\nFrench: ${item.fr}` : `French: ${item.fr}\nEnglish: ${item.en}`) : (forward ? `English: ${item.en}\nRomanized ${nativeName}: ${item.roman}\n${nativeName} script: ${item.fr}` : `${nativeName} script: ${item.fr}\nRomanized ${nativeName}: ${item.roman}\nEnglish: ${item.en}`); const choices = document.createElement('div'); choices.className = 'game-choices'; const feedback = document.createElement('div'); feedback.className = 'game-feedback'; feedback.setAttribute('aria-live', 'polite'); const next = document.createElement('button'); next.className = 'primary'; next.textContent = game.round === game.items.length - 1 ? 'See results' : 'Next'; next.hidden = true; next.addEventListener('click', () => { game.round++; game.locked = false; renderGameRound() }); for (const choice of options) { const option = document.createElement('button'); option.type = 'button'; option.className = 'game-choice'; option.textContent = choice; option.addEventListener('click', () => { if (game.locked) return; game.locked = true; const correct = choice === answer; if (correct) game.score++; option.classList.add(correct ? 'correct' : 'wrong'); if (!correct) [...choices.children].find(el => el.textContent === answer)?.classList.add('correct'); feedback.textContent = correct ? 'Correct!' : 'Not quite. The correct answer is ' + answer + '.'; next.hidden = false }); choices.append(option) } body.append(prompt, choices, feedback, next) }
+        function closeGame() { document.querySelector('#gameBackdrop').classList.remove('open'); activeGame = null } document.querySelector('#closeGame').addEventListener('click', closeGame); document.querySelector('#gameBackdrop').addEventListener('click', event => { if (event.target.id === 'gameBackdrop') closeGame() });
+        document.addEventListener('click', event => { const button = event.target.closest('.complete-btn'); if (!button) return; event.preventDefault(); event.stopImmediatePropagation(); const card = button.closest('.sublesson'), index = [...card.parentElement.children].indexOf(card), lesson = lessons.find(item => item.id === selectedId), sub = lesson?.subs[index]; if (sub) { button.textContent = sub.done ? 'Start again' : 'Start'; startGame(lesson, sub, index) } }, true);
+        const baseRenderGameIntro = renderGameIntro;
+        renderGameIntro = function () { baseRenderGameIntro(); const body = document.querySelector('#gameBody'); if (!activeGame.items.length) { body.replaceChildren(); document.querySelector('#gameStep').textContent = 'No mini-game added'; const note = document.createElement('p'); note.textContent = 'This sub-lesson has no mini-game yet. Open Edit lesson to add one.'; body.append(note); return } const start = body.querySelector('button.primary'); if (start) start.textContent = 'Start mini-game'; const box = document.createElement('div'); box.className = 'translation-box'; const heading = document.createElement('strong'); heading.textContent = 'Before you play'; box.append(heading); activeGame.items.forEach(item => { const row = document.createElement('p'); row.className = 'translation-row'; const nativeName = { hi: 'Hindi', ta: 'Tamil' }[currentCourse]; row.textContent = item.type === 'choice' ? item.prompt : (currentCourse === 'fr' ? `${item.fr}  ↔  ${item.en}` : `${nativeName} script: ${item.fr} · Romanized ${nativeName}: ${item.roman} · English: ${item.en}`); box.append(row) }); body.insertBefore(box, body.lastElementChild) };
+        const baseRenderGameRound = renderGameRound;
+        renderGameRound = function () { baseRenderGameRound(); if (!activeGame || activeGame.round >= activeGame.items.length || activeGame.locked) return; const body = document.querySelector('#gameBody'), edit = document.createElement('button'); edit.type = 'button'; edit.className = 'secondary'; edit.textContent = 'Edit this question'; edit.style.marginTop = '12px'; const panel = document.createElement('div'); panel.hidden = true; panel.className = 'game-question-editor'; const editor = makeQuestionEditor(activeGame.items[activeGame.round], activeGame.round); panel.append(editor); const saveQuestion = document.createElement('button'); saveQuestion.type = 'button'; saveQuestion.className = 'primary'; saveQuestion.textContent = 'Save question'; saveQuestion.style.marginTop = '10px'; panel.append(saveQuestion); edit.addEventListener('click', () => { panel.hidden = !panel.hidden }); saveQuestion.addEventListener('click', () => { const get = name => editor.querySelector(`[data-game-field="${name}"]`).value.trim(); let updated; if (editor.dataset.questionType === 'choice') { const options = get('options').split(',').map(x => x.trim()).filter(Boolean).slice(0, 8); updated = { type: 'choice', prompt: get('prompt'), answer: get('answer'), options } } else { const fa = get('fa'), ea = get('ea'), fo = get('fo').split(',').map(x => x.trim()).filter(Boolean).slice(0, 5), eo = get('eo').split(',').map(x => x.trim()).filter(Boolean).slice(0, 5); updated = { fr: get('fr'), roman: editor.querySelector('[data-game-field="roman"]')?.value.trim() || '', en: get('en'), fa, fo: [...fo, fa], ea, eo: [...eo, ea], direction: get('direction') } } activeGame.items[activeGame.round] = updated; activeGame.sub.gameQuestions = activeGame.items; save(); renderGameRound(); showToast('Question updated') }); body.append(edit, panel) };
+        let focusGameEditorIndex = null;
+        const openLessonEditor = openEditor;
+        openEditor = function (id) { openLessonEditor(id); document.querySelector('#deleteLesson').hidden = false; const lesson = lessons.find(item => item.id === id); if (!lesson) return;[...subEditor.children].forEach((group, index) => { const sub = lesson.subs[index], questions = sub.gameQuestions || [], section = document.createElement('section'); section.className = 'game-question-editor'; section.dataset.subindex = String(index); const title = document.createElement('div'); title.className = 'lesson-kicker'; title.textContent = questions.length ? 'Mini-game questions' : 'No mini-game added'; section.append(title); questions.forEach((question, qIndex) => section.append(makeQuestionEditor(question, qIndex))); const add = document.createElement('button'); add.type = 'button'; add.className = 'secondary add-game-question'; add.textContent = questions.length ? 'Add question' : 'Add mini-game'; section.append(add); group.append(section); if (focusGameEditorIndex === index) { section.scrollIntoView({ block: 'center' }); focusGameEditorIndex = null } }) };
+        const baseCourseEditor = openEditor;
+        openEditor = function (id) { baseCourseEditor(id); if (currentCourse === 'fr') return; const lesson = lessons.find(item => item.id === id), nativeName = { hi: 'Hindi', ta: 'Tamil' }[currentCourse], scriptKey = currentCourse === 'hi' ? 'devanagari' : 'tamil', scriptLabel = currentCourse === 'hi' ? 'Devanagari Hindi' : 'Tamil script'; if (!lesson) return;[...subEditor.children].forEach((group, index) => { const sub = lesson.subs[index], section = document.createElement('section'); section.className = 'hindi-entry-editor'; const heading = document.createElement('div'); heading.className = 'lesson-kicker'; heading.textContent = `${nativeName} phrase`; section.append(heading);[[scriptKey, scriptLabel, sub[scriptKey]], ['romanized', `Romanized ${nativeName}`, sub.romanized], ['english', 'English translation', sub.english]].forEach(([key, labelText, value]) => { const field = document.createElement('div'); field.className = 'field'; const label = document.createElement('label'); label.textContent = labelText; const input = document.createElement('textarea'); input.dataset.field = key; input.value = value || ''; field.append(label, input); section.append(field) }); group.insertBefore(section, group.querySelector('.game-question-editor')) }) };
+        const openEditorWithSubControls = openEditor;
+        openEditor = function (id) { openEditorWithSubControls(id); const groups = [...subEditor.querySelectorAll('.editor-sub')], add = document.createElement('button'); groups.forEach((group, index) => { const heading = group.querySelector(':scope > .lesson-kicker'); heading.textContent = `Sub-lesson ${index + 1} of ${groups.length}`; let remove = group.querySelector('.remove-sublesson'); if (!remove) { remove = document.createElement('button'); remove.type = 'button'; remove.className = 'secondary remove-sublesson'; remove.textContent = 'Remove sub-lesson'; remove.style.float = 'right'; heading.append(remove) } remove.hidden = groups.length === 1 }); add.type = 'button'; add.className = 'secondary add-sublesson'; add.textContent = 'Add sub-lesson'; add.style.gridColumn = '1 / -1'; subEditor.append(add) };
+        function makeQuestionEditor(question, index) { const card = document.createElement('div'); card.className = 'game-question'; card.dataset.questionIndex = String(index); const heading = document.createElement('div'); heading.className = 'sub-head'; const label = document.createElement('strong'); label.textContent = `Question ${index + 1}`; const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'secondary remove-game-question'; remove.textContent = 'Remove'; heading.append(label, remove); card.append(heading); const addField = (name, labelText, value, area = false) => { const wrap = document.createElement('div'); wrap.className = 'field'; const label = document.createElement('label'); label.textContent = labelText; const input = document.createElement(area ? 'textarea' : 'input'); input.dataset.gameField = name; input.value = Array.isArray(value) ? value.join(', ') : value || ''; if (!area) input.maxLength = 180; wrap.append(label, input); card.append(wrap) }; if (question.type === 'choice') { card.dataset.questionType = 'choice'; addField('prompt', 'Question', question.prompt, true); addField('answer', 'Correct answer', question.answer ?? question.fa ?? question.ea); addField('options', 'Answer choices, separated by commas', question.options ?? question.fo ?? question.eo, true); return card } const modeWrap = document.createElement('div'); modeWrap.className = 'field'; const modeLabel = document.createElement('label'); modeLabel.textContent = 'Translation direction'; const mode = document.createElement('select'); mode.dataset.gameField = 'direction'; const nativeName = { hi: 'Hindi', ta: 'Tamil' }[currentCourse], directions = currentCourse === 'fr' ? [['en-fr', 'English to French'], ['fr-en', 'French to English']] : [[`en-${currentCourse}`, `English to ${nativeName}`], [`${currentCourse}-en`, `${nativeName} to English`]]; directions.forEach(([value, text]) => { const option = document.createElement('option'); option.value = value; option.textContent = text; mode.append(option) }); mode.value = question.direction || directions[0][0]; modeWrap.append(modeLabel, mode); if (currentCourse !== 'fr') { addField('en', 'English sentence, use ___ in the native-script translation', question.en, true); addField('fr', `${nativeName} script sentence, use ___ for the missing word`, question.fr, true); addField('roman', `Romanized ${nativeName} sentence`, question.roman, true); card.append(modeWrap); addField('fa', `Correct ${nativeName} script word`, question.fa); addField('fo', `Other ${nativeName} script choices, separated by commas`, question.fo, true); addField('ea', 'Correct English word', question.ea); addField('eo', 'Other English choices, separated by commas', question.eo, true) } else { addField('en', 'English sentence, use ___ for the French word to choose', question.en, true); addField('fr', 'French sentence, use ___ for the English word to choose', question.fr, true); card.append(modeWrap); addField('fa', 'Correct French translation word', question.fa); addField('fo', 'Other French answer choices, separated by commas', question.fo, true); addField('ea', 'Correct English translation word', question.ea); addField('eo', 'Other English choices, separated by commas', question.eo, true) } return card }
+        subEditor.addEventListener('click', event => { const add = event.target.closest('.add-game-question'), remove = event.target.closest('.remove-game-question'); if (!add && !remove) return; const section = event.target.closest('.game-question-editor'); if (add) { const questions = section.querySelectorAll('.game-question'); section.insertBefore(makeQuestionEditor(blankGameQuestion(), questions.length), add); section.querySelector('.lesson-kicker').textContent = 'Mini-game questions'; add.textContent = 'Add question' } else remove.closest('.game-question').remove(); const questions = section.querySelectorAll('.game-question'); if (!questions.length) { section.querySelector('.lesson-kicker').textContent = 'No mini-game added'; section.querySelector('.add-game-question').textContent = 'Add mini-game' } [...questions].forEach((q, i) => { q.dataset.questionIndex = String(i); q.querySelector('strong').textContent = `Question ${i + 1}` }) });
+        subEditor.addEventListener('click', event => { const add = event.target.closest('.add-sublesson'), remove = event.target.closest('.remove-sublesson'); if (!add && !remove) return; event.preventDefault(); const groups = [...subEditor.querySelectorAll('.editor-sub')]; if (add) { const source = groups[groups.length - 1], clone = source.cloneNode(true), index = groups.length; clone.querySelectorAll('[id]').forEach(node => node.id = `${node.id}_new${index}`); clone.querySelectorAll('label[for]').forEach(label => label.htmlFor = `${label.htmlFor}_new${index}`); clone.querySelectorAll('[data-field]').forEach(field => field.value = field.dataset.field === 'title' ? `Sub-lesson ${index + 1}` : ''); clone.querySelectorAll('.game-question').forEach(question => question.remove()); const gameSection = clone.querySelector('.game-question-editor'); gameSection.querySelector('.lesson-kicker').textContent = 'No mini-game added'; gameSection.querySelector('.add-game-question').textContent = 'Add mini-game'; const heading = clone.querySelector(':scope > .lesson-kicker'); heading.querySelector('.remove-sublesson')?.remove(); const removeButton = document.createElement('button'); removeButton.type = 'button'; removeButton.className = 'secondary remove-sublesson'; removeButton.textContent = 'Remove sub-lesson'; removeButton.style.float = 'right'; heading.append(removeButton); subEditor.insertBefore(clone, add) } else { if (groups.length <= 1) return; remove.closest('.editor-sub').remove() } const remaining = [...subEditor.querySelectorAll('.editor-sub')]; remaining.forEach((group, index) => { group.querySelector(':scope > .lesson-kicker').childNodes[0].textContent = `Sub-lesson ${index + 1} of ${remaining.length}`; group.querySelector('.remove-sublesson').hidden = remaining.length === 1 }) });
+        document.querySelector('#gameBody').addEventListener('click', event => { if (event.target.closest('.game-choice')) { const editButton = document.querySelector('#gameBody > .secondary'); if (editButton) editButton.hidden = true } });
+        const baseTranslationRound = renderGameRound;
+        renderGameRound = function () { baseTranslationRound(); if (!activeGame || activeGame.round >= activeGame.items.length) return; const item = activeGame.items[activeGame.round], prompt = document.querySelector('#gameBody .game-prompt'); if (!prompt) return; if (item.type === 'choice') { prompt.textContent = item.prompt; document.querySelector('#gameStep').textContent = `Question ${activeGame.round + 1} of ${activeGame.items.length}`; return } const nativeName = { hi: 'Hindi', ta: 'Tamil' }[currentCourse]; if (currentCourse !== 'fr') prompt.textContent = item.direction === `${currentCourse}-en` ? `Translate ${nativeName} to English\n${nativeName} script: ${item.fr}\nRomanized ${nativeName}: ${item.roman}\nComplete the English sentence\n${item.en}` : `Translate English to ${nativeName}\nEnglish: ${item.en}\nRomanized ${nativeName}: ${item.roman}\nComplete the ${nativeName} script sentence\n${item.fr}`; else prompt.textContent = item.direction === 'fr-en' ? `Translate this French sentence to English\n${item.fr}\nComplete the English sentence\n${item.en}` : `Translate this English sentence to French\n${item.en}\nComplete the French sentence\n${item.fr}` };
+        document.querySelector('#deleteLesson').addEventListener('click', event => { event.preventDefault(); event.stopImmediatePropagation(); if (!editingId || !confirm('Delete this lesson and its sub-lessons?')) return; const removed = lessons.findIndex(lesson => lesson.id === editingId); lessons = lessons.filter(lesson => lesson.id !== editingId); selectedId = lessons.length ? lessons[Math.max(0, removed - 1)].id : null; save(); closeEditor(); render() }, true);
+        const hindiLessonObserver = new MutationObserver(() => { if (currentCourse === 'fr') return; document.querySelectorAll('#lessonView .sublesson').forEach((card, index) => { if (card.querySelector('.hindi-entry')) return; const sub = lessons[index]; if (!sub) return; const entry = document.createElement('div'); entry.className = 'hindi-entry translation-box'; const nativeName = { hi: 'Hindi', ta: 'Tamil' }[currentCourse], scriptKey = currentCourse === 'hi' ? 'devanagari' : 'tamil', scriptLabel = currentCourse === 'hi' ? 'Devanagari' : nativeName;[[scriptLabel, sub[scriptKey]], [`Romanized ${nativeName}`, sub.romanized], ['English', sub.english]].forEach(([labelText, value]) => { const row = document.createElement('p'); row.className = 'translation-row'; row.textContent = `${labelText}: ${value || 'Add this translation in Edit lesson'}`; entry.append(row) }); card.insertBefore(entry, card.querySelector('.practice')) }) }); hindiLessonObserver.observe(view, { childList: true, subtree: true });
+        courseSelect.addEventListener('change', () => { selectedByCourse[currentCourse] = selectedId; courseData[currentCourse] = lessons; try { localStorage.setItem(COURSES_KEY, JSON.stringify(courseData)) } catch { } if (backdrop.classList.contains('open')) closeEditor(); if (document.querySelector('#gameBackdrop').classList.contains('open')) closeGame(); currentCourse = courseSelect.value; lessons = courseData[currentCourse] || []; selectedId = selectedByCourse[currentCourse] || lessons[0]?.id || null; render() });
+        render();
+    </script>
+</body>
+
+</html>
